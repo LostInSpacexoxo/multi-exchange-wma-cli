@@ -15,7 +15,7 @@ Hyperliquid, Kraken, HTX, Binance, Bybit, OKX and Bitget.
 - Capture the time once before requests. Target the preceding UTC bucket
   on every venue. Require an unbroken window ending there. Never substitute
   stale candles, fill gaps or include an open or explicitly unfinished bar.
-- Normalize timestamps and close fields, sort by time and deduplicate.
+- Normalize timestamps and close fields, index by time and deduplicate.
   Weight the oldest close by 1 and the latest by the period. The first
   complete window is sufficient. There is no recursive seed.
 - Expose typed ESM exports and table and JSON CLI output. Report failures
