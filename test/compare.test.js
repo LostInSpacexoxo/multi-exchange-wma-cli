@@ -128,3 +128,27 @@ test("a failed request leaves other results usable and omits the HTTP body", asy
   assert.doesNotMatch(JSON.stringify(results), /untrusted text/);
   assert.equal(results[1].close, 13);
 });
+
+test("the default Coinbase window stays fixed when a request crosses the hour", async (t) => {
+  const boundary = Date.parse("2026-01-01T04:00:00Z");
+  let clock = boundary - 1;
+  t.mock.method(Date, "now", () => clock);
+  const end = boundary / 1000 - 3600;
+  nock("https://api.coinbase.com")
+    .get("/api/v3/brokerage/market/products/BTC-USD/candles")
+    .query({ start: end - 15 * 3600, end: end - 1, granularity: "ONE_HOUR" })
+    .reply(200, () => {
+      clock = boundary + 1;
+      return {
+        candles: Array.from({ length: 15 }, (_, i) => ({
+          start: String(end - i * 3600),
+          close: String(15 - i),
+        })),
+      };
+    });
+  const report = await compare({ venues: ["coinbase"] });
+  assert.equal(report.period, 14);
+  assert.equal(report.candleEnd, "2026-01-01T03:00:00.000Z");
+  assert.equal(report.results[0].close, 14);
+  assert.equal(report.results[0].wma, 1015 / 105);
+});
