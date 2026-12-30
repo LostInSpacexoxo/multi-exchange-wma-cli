@@ -44,6 +44,35 @@ success, 1 if any venue failed, and 2 for invalid arguments. Successful rows
 remain available when another venue fails. The table rounds prices to eight
 decimal places. JSON retains the underlying numbers.
 
+## Install from GitHub
+
+```sh
+git clone https://github.com/LostInSpacexoxo/multi-exchange-wma-cli.git
+cd multi-exchange-wma-cli
+npm ci
+npm run build
+node dist/cli.js --period 14
+```
+
+## Real live output
+
+Captured on 2026-12-30 with `node dist/cli.js` (BTC, 1h, WMA(14), public data, no keys):
+
+```text
+BTC  1h  WMA(14)  2026-12-30T15:00:00.000Z to 2026-12-30T16:00:00.000Z
+Venue        Market        Close     WMA             Position
+gateio       BTC-USDT      48890.4   48753.25047619  above
+kucoin       BTC-USDT      48851.5   48706.77619048  above
+coinbase     BTC-USD       48833.61  48703.47352381  above
+hyperliquid  BTC-USD-PERP  48876     48739.77142857  above
+kraken       BTC-USD       48835.1   48703.63904762  above
+htx          BTC-USDT      48863.24  48718.4112381   above
+binance      BTC-USDT      48891.74  48754.04638095  above
+bybit        BTC-USDT      48890.3   48754.24857143  above
+okx          BTC-USDT      48891     48752.53619048  above
+bitget       BTC-USDT      48895.81  48754.69019048  above
+```
+
 ## Reproduce a comparison offline
 
 From the repository root after building, run the CLI with a fixed clock and
